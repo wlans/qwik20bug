@@ -1,0 +1,12 @@
+.app-avatar {
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  will-change: transform;
+
+  &:hover {
+    transform: scale(0.96); /* zoom out (shrink slightly) on hover */
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+}

@@ -1,0 +1,47 @@
+.pricing .hero {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  // padding: 2.5rem 1rem;
+}
+
+.hero-title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 0.5rem; }
+.hero-subtitle { color: #374151; margin: 0 0 1.25rem; max-width: 48ch; }
+.hero-cta { display: flex; gap: 0.75rem; }
+.cta-button { display: inline-block; background: #111827; color: #fff; text-decoration: none; padding: 0.625rem 1rem; border-radius: 0.5rem; font-weight: 600; }
+.cta-button:hover { background: #0b1220; }
+.cta-secondary { display: inline-block; color: #111827; text-decoration: none; padding: 0.625rem 0.75rem; }
+.hero-art .art-placeholder { background: #eef2ff; color: #3730a3; display: grid; place-items: center; border: 1px dashed #c7d2fe; border-radius: 0.75rem; height: 220px; }
+
+/* Plans */
+.plans { padding: 2rem 0; }
+.plans-header { display: flex; justify-content: flex-end; margin-bottom: 0.75rem; }
+.billing-toggle { display: inline-flex; background: #f3f4f6; padding: 4px; border-radius: 9999px; border: 1px solid #e5e7eb; }
+.toggle-btn { background: transparent; border: 0; padding: 0.35rem 0.75rem; border-radius: 9999px; cursor: pointer; color: #374151; }
+.toggle-btn.active { background: #fff; color: #111827; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.plan-grid.single { grid-template-columns: 1fr; max-width: 28rem; margin: 0 auto; }
+.plan-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1rem; position: relative; }
+.plan-card.featured { border-color: #4338ca; box-shadow: 0 10px 20px rgba(67,56,202,0.12), 0 2px 6px rgba(67,56,202,0.1); }
+.plan-card .badge { position: absolute; top: -10px; right: 12px; background:#4338ca; color:#fff; padding: 0.25rem 0.5rem; border-radius: 0.375rem; font-size: 12px; }
+.price { font-size: 2rem; font-weight: 700; margin: 0.5rem 0 1rem; }
+.price span { font-size: 1rem; font-weight: 500; color: #6b7280; }
+.per-month-hint { margin-top: -0.5rem; margin-bottom: 0.75rem; color: #6b7280; font-size: 0.9rem; }
+.plan-card ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+
+/* FAQ */
+.faq { padding: 2rem 0; }
+.faq h2 { margin: 0 0 1rem; }
+.faq-list { display: grid; gap: 0.5rem; }
+.faq details { border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 0.75rem 1rem; }
+
+@media (max-width: 900px) {
+  .hero .container { grid-template-columns: 1fr; }
+  .plan-grid { grid-template-columns: 1fr; }
+}

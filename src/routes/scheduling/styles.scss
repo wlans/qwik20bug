@@ -1,0 +1,596 @@
+/* Scheduling page styles for Qwik inline usage */
+
+.scheduling-container {
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.scheduling-grid {
+  width: 100%;
+  /* widen overall layout */
+  max-width: 120rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+
+
+/* cookingter List Styles */
+.cooks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cooks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cooks-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.clear-button {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.25rem;
+  background: white;
+  transition: background-color 0.2s;
+}
+
+.clear-button:hover {
+  background-color: #f9fafb;
+}
+
+.cooks-count {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.no-cookss {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.cooks-card {
+  width: 100%;
+  text-align: left;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background: white;
+  transition: all 0.2s;
+}
+
+.cooks-card:hover {
+  background-color: #f9fafb;
+}
+
+.cooks-card.selected {
+  border-color: #2563eb;
+  /* replace tailwind ring with box-shadow */
+  box-shadow: 0 0 0 2px #bfdbfe;
+  background-color: #eff6ff;
+}
+
+.cooks-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cooks-name {
+  font-weight: 500;
+}
+
+.cooks-rate {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.cooks-about {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.cooks-availability {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+/* Date Selector Styles */
+.date-section {
+  grid-column: span 2;
+}
+
+@media (min-width: 1280px) {
+  .date-section {
+    grid-column: span 3;
+  }
+}
+
+.date-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.date-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.range-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.range-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-right: 0.25rem;
+}
+
+.range-button {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.25rem;
+  background: white;
+  transition: all 0.2s;
+}
+
+.range-button:hover {
+  background-color: #f9fafb;
+}
+
+.range-button.active {
+  background-color: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+/* Calendar Grid */
+.weekday-headers {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-bottom: 0.25rem;
+}
+
+.weekday-header {
+  padding: 0.25rem 0.5rem;
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.date-button {
+  position: relative;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  background: white;
+  transition: all 0.2s;
+  height: 84px; /* keep all calendar boxes same size */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.date-button .avail-fill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  z-index: 0;
+  display: block;
+  border-left: 1px solid #e5e7eb;
+  pointer-events: none;
+}
+
+.date-button .date-content { position: relative; z-index: 1; padding-right: 12px; display: flex; flex-direction: column; align-items: center; }
+
+.date-button:hover {
+  background-color: #f9fafb;
+}
+
+.date-button.selected {
+  background-color: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.date-button.unavailable {
+  background-color: #f3f4f6;
+  color: #9ca3af;
+  border-color: #e5e7eb;
+}
+
+.date-label {
+  font-weight: 500;
+  display: block;
+}
+
+.unavailable-label {
+  font-size: 0.6875rem;
+  display: block;
+  margin-top: 0.125rem;
+}
+
+.avail-label {
+  font-size: 0.6875rem;
+  display: block;
+  margin-top: 0.125rem;
+  color: #059669; /* emerald-600 */
+}
+
+.today-label {
+  margin-top: 0.125rem;
+  font-size: 0.6875rem;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* When today is selected, make the label white for contrast */
+.date-button.selected .today-label {
+  color: #ffffff;
+}
+
+/* Ensure helper labels are white when selected */
+.date-button.selected .avail-label,
+.date-button.selected .unavailable-label,
+.date-button.selected .date-label {
+  color: #ffffff;
+}
+
+/* Full month calendar and sidebar layout */
+.calendar-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.month-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.month-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-button {
+  border: 1px solid #e5e7eb;
+  background: white;
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.nav-button:hover {
+  background: #f9fafb;
+}
+
+.day-outside {
+  opacity: 0.55;
+}
+
+.calendar-and-sidebar {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .calendar-and-sidebar {
+    /* wider calendar vs sidebar on desktop */
+    grid-template-columns: 9fr 2fr;
+  }
+}
+
+
+
+
+.sidebar {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background: white;
+  padding: 1rem;
+}
+
+.sidebar-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.cooks-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+}
+
+.drag-handle {
+  cursor: grab;
+  user-select: none;
+  color: #6b7280;
+  padding: 0 0.25rem;
+}
+.drag-handle:active { cursor: grabbing; }
+
+.stagger-control {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;
+}
+.stagger-control select {
+  margin-left: 0.375rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.25rem;
+  background: #fff;
+}
+
+.cooks-item:hover {
+  background: #f9fafb;
+}
+
+/* Drop indicator */
+.cooks-item.drop-before {
+  outline: 2px dashed #9ca3af;
+  outline-offset: -4px;
+}
+
+.drop-zone-end {
+  border: 2px dashed #d1d5db;
+  border-radius: 0.375rem;
+  min-height: 28px;
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.cooks-item input[disabled] + .cooks-name,
+.cooks-item input[disabled] ~ .cooks-rate {
+  color: #9ca3af;
+}
+
+.calendar-toggle-mobile {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .calendar-toggle-mobile {
+    display: none;
+  }
+}
+
+/* Utility to hide elements when toggled */
+.is-hidden {
+  display: none !important;
+}
+
+/* Ensure only one calendar is visible per breakpoint */
+.desktop-only { display: none; }
+.mobile-only { display: block; }
+
+@media (min-width: 1024px) {
+  .desktop-only { display: block; }
+  .mobile-only { display: none; }
+}
+
+/* cooks times small label */
+.cooks-times {
+  display: block;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Summary Section */
+.summary-section {
+  margin-top: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background: white;
+}
+
+.summary-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.summary-content {
+  font-size: 0.875rem;
+  color: #374151;
+}
+
+.summary-item {
+  margin-top: 0.25rem;
+}
+
+.summary-placeholder {
+  font-style: italic;
+  color: #9ca3af;
+}
+
+.action-buttons {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.primary-button {
+  padding: 0.5rem 1rem;
+  background-color: #2563eb;
+  color: white;
+  border-radius: 0.25rem;
+  border: none;
+  transition: background-color 0.2s;
+}
+
+.primary-button:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+}
+
+.secondary-button {
+  padding: 0.5rem 1rem;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  border-radius: 0.25rem;
+  border: none;
+  transition: background-color 0.2s;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background-color: #e5e7eb;
+}
+
+.secondary-button:disabled {
+  opacity: 0.5;
+}
+
+.submission-result {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: #1f2937;
+}
+
+/* Confirm box */
+.confirm {
+  border: 1px solid #fed7aa; /* orange-200 */
+  background: #fff7ed;       /* orange-50 */
+  color: #7c2d12;            /* orange-900 */
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+.confirm-title { font-weight: 600; margin-bottom: 0.25rem; }
+.confirm-body { font-size: 0.875rem; display: grid; gap: 0.25rem; }
+.confirm-actions { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.5rem; }
+.confirm-names { color: #374151; }
+
+/* Empty-state hint when pool is empty */
+.empty-hint {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* Time selection controls */
+.time-controls {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.time-field {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.time-input {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+}
+
+.time-error {
+  color: #b91c1c;
+  font-size: 0.8125rem;
+}
+
+/* Enhancements: one calendar visible per breakpoint, consistent date box size, cooks times */
+
+/* Keep date boxes a consistent size and centered */
+.date-button {
+  padding: 0.5rem; /* reduced padding to fit label + helper */
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.unavailable-label {
+  margin-top: 0.125rem;
+}
+
+/* Show only one calendar at a time */
+.desktop-only { display: none; }
+.mobile-only { display: block; }
+
+@media (min-width: 1024px) {
+  .desktop-only { display: block; }
+  .mobile-only { display: none; }
+}
+
+/* cooks times styling */
+.cooks-times {
+  display: block;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1023px) {
+  .scheduling-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .date-section {
+    grid-column: span 1;
+  }
+
+  /* Center the calendar on mobile with a comfortable max width */
+  .calendar-and-sidebar {
+    max-width: 28rem;
+  }
+
+  .calendar-wrapper {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

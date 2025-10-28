@@ -1,0 +1,43 @@
+.collapsible {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+.collapsible + .collapsible {
+  margin-top: 0.5rem;
+}
+
+.collapsible-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.collapsible-trigger:hover {
+  background: #f9fafb;
+}
+.collapsible-trigger .icon {
+  transition: transform 0.2s ease;
+}
+.collapsible[data-state='open'] .collapsible-trigger .icon {
+  transform: rotate(180deg);
+}
+
+.collapsible-content {
+  padding: 0 0.75rem 0.75rem;
+}
+.collapsible-content-outline {
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Arrow size for custom collapsible */
+.collapsible-trigger .arrow {
+  font-size: 1.85rem;
+  line-height: 1;
+}
